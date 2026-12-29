@@ -1,0 +1,21 @@
+name: Проверка источников исследования
+on: workflow_dispatch
+permissions: {}
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Сверка публикаций и документации Binance
+        run: |
+          python - <<'PY'
+          import json
+          from urllib.request import urlopen
+          for doi in ['10.1080/00401706.1970.10488634','10.1016/S0047-259X(03)00096-4','10.1214/aos/1176347265']:
+              with urlopen('https://api.crossref.org/works/'+doi, timeout=30) as f:
+                  data = json.load(f)['message']
+                  print('::notice::',doi,data['title'],[a['family'] for a in data['author']])
+          with urlopen('https://raw.githubusercontent.com/binance/binance-connector-python/4a34b44f75c38919b5f0e01988727b61146e313b/clients/derivatives_trading_usds_futures/src/binance_sdk_derivatives_trading_usds_futures/rest_api/models/get_funding_rate_history_response_inner.py',timeout=30) as f:
+              page=f.read().decode()
+              print('::notice::Binance SDK markPrice', 'markPrice' in page)
+              assert 'markPrice' in page
+          PY

@@ -1,0 +1,205 @@
+{
+  "sha256": "a108d73f4557397b79f07282ef5039bb44d2737dd6208d3ba957e3299351de61",
+  "rates": {
+    "1000PEPEUSDT": "fe20478a7b2f6bece901eb062c695dc8f0485ce4e171c46c0b566b74b5746e7a",
+    "AAVEUSDT": "2b28851ac1fa96b3ad823e2b64a9467651e629fb993d0a4cf5d65d0cf55ee472",
+    "ALGOUSDT": "aeba341cca5b3a2e7dc6d069e2b43c02b525ce9f13a14238efdcc111752d9d48",
+    "APTUSDT": "81eb4438ca855969dc62efc2899128bba54a903e6dcf8f5b4598db706800bb7f",
+    "ARBUSDT": "2cf1ca33edc1cc57ee3467ecbdb66baff27f464a9813f29ccf5e96acd63db92e",
+    "ATOMUSDT": "c4ec2f68e88deeb2363a3728ee06077838ba8fb9889273b8f1f9b8c6b4a60fe9",
+    "AXSUSDT": "6378094e88ada2c9c7dae2d50b14d27ad69592f259b0a2004941cbfb632173f1",
+    "BCHUSDT": "394672322228a992aa5936935849691f54b004834461583ca7d9b8dce5335782",
+    "DOTUSDT": "f8b105fc1a21645c856c0a1cd4b5d4e51e63107e2647418138a96fc4d6a5048d",
+    "EOSUSDT": "158596e4e81f036a872935d397150d070b322eb070f83abbb5b8e956bff37afe",
+    "ETCUSDT": "607afeaefef2807f4723bb80a9c53cd1bf85e76ddb22f8d24258cf5f60f8c91e",
+    "FILUSDT": "6cf97ef0bb0325cdf302f58c7611a88fff0fead159d02435d2a9c6b4f8bce6fd",
+    "FTTUSDT": "8212bf5323f3c074d4a6b540183641fb9337df569185fecbc6d763e07fc42d2d",
+    "INJUSDT": "90ee5755f35c160717065935b623bb3ebc8c4f06e02e218a59b344ace1e1dcdf",
+    "MANAUSDT": "306f189a0b1c248c127619e9d4ef762101f56d9894db08bc259d296f3c15d02c",
+    "MATICUSDT": "57993e41afd91d227089186b95ccff50d292119bb669350217a85ebeba05d44a",
+    "NEARUSDT": "73f4185a6421cb8da94b388da9f03adca1d1b2e2ead4d00a5e930bcdf1b82e72",
+    "OPUSDT": "c0fba7361f06ae2a68bc411efc44da735af8bbb9cfb76138377818ca8e86436c",
+    "RUNEUSDT": "c07394362c15db0bc97599c3fa9e38bfc12a107d7c3fa52f78aac9c221086ecb",
+    "SANDUSDT": "9b3f743db35144e71055ca8f454ed8c4c9c569468116c1e7dd3a0e0cd964d5e3",
+    "SUIUSDT": "1b14c57348ed3ad9a7a5c5d777b559bd635424f0a36d227d99663642a9a016e9",
+    "TRXUSDT": "51a339e1ed3908023acd3fdf6ab12991b4ad5749a9ffae6f0390975de2c3b9b9",
+    "UNIUSDT": "5ff1ae5ff6b75a239c8fe266c57febcca0ee8c3667f221c92975545ca3a341aa",
+    "XLMUSDT": "6c53adad2c0326300b7511f3f1fb54eff9525c801dbede2b29e9aadeccb9fe90",
+    "XMRUSDT": "b5b176bfbf68338f37bb27afb6bb987fd642144607ef5d6444c647ebf970fdda"
+  },
+  "coverage": {
+    "AAVEUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "7153a13888627a4c529c2ace91eea47089ea1b73b4f2936e20c8bd76058e7028"
+    },
+    "ALGOUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "66e95509727cc3f7d7c2b5376437ab468c074108e7c872e11a49a4fff859a428"
+    },
+    "ATOMUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "a4fe7235384d5c4703fa1bce9c8ec7d32690b53c90f33811d45694e28480f1f1"
+    },
+    "BCHUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "e0fa0b8215bedce271b5325350230d2ed944b4a187418404405b6e0b55db10c8"
+    },
+    "DOTUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "b43ed422d826f647dba48c9a9b5cbf02e04522ae40f8c2e5d6ebee6aea54d9da"
+    },
+    "ETCUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "f74ad414cf6d7b1152389694c6aff87325404c15d73646c806058ff7139daa40"
+    },
+    "FILUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "54e3f6892cf79c24f4e6da8c835200cf1993719576348188c82ad13568b1c44d"
+    },
+    "NEARUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "b92abec8234c007fedb51a5f903c7ff4342363e7b1b61161807327206f11fe55"
+    },
+    "SANDUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "7dc46e0b114a15a72ce2de09f8237e21366992b980a82344d560833f89507f19"
+    },
+    "MANAUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "973c2079481440fe4650e1308e2da530b852e4f72d4e111af5e0495d3faed5e4"
+    },
+    "TRXUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "f46e530993129f2f871beb3afcbee77d870f2f38510c8f86ede41d2781057628"
+    },
+    "UNIUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "8ada11c0359f502927e9e84b738278bfc7cae9e1bec6dc8b9e6dbf6d0e920493"
+    },
+    "XLMUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "9b68df5ac20c183ec76216aae3864b72d2ea4adfac0e2bfdf18fb6255c3ae425"
+    },
+    "XMRUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "ede48c5554af48122ac2a650094174d35875b629d92f518c105312d4fc1cf921"
+    },
+    "EOSUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "fe65ee469c226e75d3381a38bd5e10e7264702f46d856032a5d872bdb385486c"
+    },
+    "FTTUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "1845a60cb846c640e5a38759466e2cd9cb2c6011e441abc14cb64be7a5597b6f"
+    },
+    "LUNAUSDT": {
+      "unavailable": "Missing or invalid settlement data"
+    },
+    "MATICUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "cb2f60c374d2afc40e91cc0d6ba4cf9b7f343f72c1e64e71d396b9a5b72f2e2b"
+    },
+    "AXSUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "5e5ce4f99b2d1cde0bb9fe601f2ecdaa37c41d27ce4ec0d36a35bb7cdb0e4466"
+    },
+    "APTUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "df7f06797f24a2e78d2e9434d3dd52ba0e6d47ebc192b0f3d0f4d2cf3a7a26fa"
+    },
+    "ARBUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "ad037065d5160dcbae12b21ff905ec5a5edd70fa24da52c4027480b36cf2e967"
+    },
+    "OPUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "8b569f74b2f57ea25cd1bb475d3e070823c725b3de6eb20549cb375369819585"
+    },
+    "SUIUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "4a69d24a5323c8625ba53191910933f367ac047d1cd29567a25682fd8d7ff403"
+    },
+    "INJUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "d6e2add38544544d8d6b9beec863dce67acb92bb119220cdabe70bd9aa598c7c"
+    },
+    "RUNEUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "af7bcd0eee9350aab0dfd4b723e22f776a0211564499a158ee0278cc0b5822d3"
+    },
+    "1000PEPEUSDT": {
+      "events": 1098,
+      "marks": 1098,
+      "sha256": "3b84c4036af3e5c0039183d9fa36a8d52fb2d4b1fd00ef0e874dd6cb65fdaf0d"
+    }
+  },
+  "groups": [
+    {
+      "names": [
+        "1000PEPEUSDT",
+        "AAVEUSDT",
+        "ALGOUSDT",
+        "APTUSDT",
+        "ARBUSDT",
+        "ATOMUSDT",
+        "AXSUSDT",
+        "BCHUSDT",
+        "DOTUSDT",
+        "EOSUSDT"
+      ],
+      "prices": "955f09b2c541c66dd3c21458b826a23339ee7b1f67de4888b56fb904bb561bbc",
+      "unit": "5b8ee815309891d21e00b680e2965c009475210c2327794740bee5161f118c49"
+    },
+    {
+      "names": [
+        "ETCUSDT",
+        "FILUSDT",
+        "FTTUSDT",
+        "INJUSDT",
+        "MANAUSDT",
+        "MATICUSDT",
+        "NEARUSDT",
+        "OPUSDT",
+        "RUNEUSDT",
+        "SANDUSDT"
+      ],
+      "prices": "331d88b5cf7907a7455c47268ecacf18b9877833d0d17184018716bc9d3e7aef",
+      "unit": "52690896149dbd5bfba1dbb0c022e0b31e79b7d90a3ffa0fc232b978c8c03fd3"
+    },
+    {
+      "names": [
+        "SUIUSDT",
+        "TRXUSDT",
+        "UNIUSDT",
+        "XLMUSDT",
+        "XMRUSDT"
+      ],
+      "prices": "e089c57accce741f40ef34c0c70cf4ee21839361c409d1dc636071c1e11c25a8",
+      "unit": "d85c435eddabb4e1655c8d3f408ea82bfe830eea00d5f5431ead969c94c7806e"
+    }
+  ]
+}

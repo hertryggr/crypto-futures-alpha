@@ -1,0 +1,75 @@
+name: Вклад признаков и состава контрактов
+'on':
+  workflow_dispatch:
+    inputs:
+      prices:
+        description: Публичные цены выплат за 2024 год в порядке сверенных событий
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test,ml]'
+      - uses: actions/cache/restore@v4
+        id: restore
+        with:
+          path: data/history/raw
+          key: um-hourly-2022-2024-v1
+      - run: python scripts/acquire.py
+      - uses: actions/cache@v4
+        with:
+          path: data/history/daily
+          key: um-daily-reconciliation-v1
+      - run: python scripts/reconcile.py
+      - uses: actions/cache/save@v4
+        if: always() && steps.restore.outputs.cache-hit != 'true'
+        with:
+          path: data/history/raw
+          key: um-hourly-2022-2024-v1
+      - run: python -m pytest -q
+      - uses: actions/cache@v4
+        id: funding
+        with:
+          path: data/funding
+          key: funding-2022-2024-v1
+      - run: python scripts/funding_audit.py
+        if: steps.funding.outputs.cache-hit != 'true'
+      - uses: actions/cache/restore@v4
+        id: extra
+        with:
+          path: data/extended
+          key: extended-26-v1
+      - run: python scripts/extend.py
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/extended/unit0.bin
+          key: signed-unit-2024-v1-0
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/extended/unit1.bin
+          key: signed-unit-2024-v1-1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/extended/unit2.bin
+          key: signed-unit-2024-v1-2
+          fail-on-cache-miss: true
+      - run: python scripts/information.py
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+      - run: python scripts/summary_parts.py information 0
+      - run: python scripts/summary_parts.py information 8
+      - run: python scripts/summary_parts.py information 16
+      - run: python scripts/summary_parts.py information 24

@@ -1,0 +1,140 @@
+name: Независимая проверка 2025
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Этап сверки
+        options: [before, stage, adjusted]
+        default: before
+      batch:
+        type: choice
+        description: Номер группы
+        options: ['0','1','2','3']
+      prices:
+        type: string
+        description: Сжатые публичные цены группы для сверки
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: inputs.mode == 'stage' && github.event.repository.private
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[ml]'
+      - run: python scripts/final_marks.py
+      - uses: actions/cache/save@v4
+        with:
+          path: data/final/group${{ inputs.batch }}.txt
+          key: marks-c2e537f0-${{ inputs.batch }}
+  final:
+    if: inputs.mode != 'stage'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test,ml]'
+      - run: python -m pytest -q
+      - uses: actions/cache@v4
+        id: raw
+        with:
+          path: data/final/raw
+          key: final-e3f49f1-v1
+      - run: python scripts/final_data.py acquire
+        if: steps.raw.outputs.cache-hit != 'true'
+      - run: python scripts/final_data.py audit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit
+          path: data/final/audit.json
+      - uses: actions/cache/restore@v4
+        id: restore
+        with:
+          path: data/history/raw
+          key: um-hourly-2022-2024-v1
+      - run: python scripts/acquire.py
+      - uses: actions/cache@v4
+        with:
+          path: data/history/daily
+          key: um-daily-reconciliation-v1
+      - run: python scripts/reconcile.py
+      - uses: actions/cache/save@v4
+        if: always() && steps.restore.outputs.cache-hit != 'true'
+        with:
+          path: data/history/raw
+          key: um-hourly-2022-2024-v1
+      - run: python -m pytest -q
+      - uses: actions/cache@v4
+        id: funding
+        with:
+          path: data/funding
+          key: funding-2022-2024-v1
+      - run: python scripts/funding_audit.py
+        if: steps.funding.outputs.cache-hit != 'true'
+      - uses: actions/cache/restore@v4
+        id: extra
+        with:
+          path: data/extended
+          key: extended-26-v1
+      - run: python scripts/extend.py
+      - run: cp data/final/audit.json data/history/audit.json
+      - uses: actions/cache/restore@v4
+        if: inputs.mode == 'adjusted'
+        with:
+          path: data/final/group0.txt
+          key: marks-c2e537f0-0
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        if: inputs.mode == 'adjusted'
+        with:
+          path: data/final/group1.txt
+          key: marks-c2e537f0-1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        if: inputs.mode == 'adjusted'
+        with:
+          path: data/final/group2.txt
+          key: marks-c2e537f0-2
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        if: inputs.mode == 'adjusted'
+        with:
+          path: data/final/group3.txt
+          key: marks-c2e537f0-3
+          fail-on-cache-miss: true
+      - run: python scripts/final_run.py
+        if: inputs.mode == 'before'
+      - run: python scripts/final_run.py cached
+        if: inputs.mode == 'adjusted'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: |
+            data/history/ten.json
+            data/history/wide.json
+      - run: python scripts/summary_parts.py audit 0
+      - run: python scripts/summary_parts.py audit 8
+      - run: python scripts/summary_parts.py audit 16
+      - run: python scripts/summary_parts.py audit 24
+      - run: python scripts/summary_parts.py ten 0
+      - run: python scripts/summary_parts.py ten 8
+      - run: python scripts/summary_parts.py ten 16
+      - run: python scripts/summary_parts.py ten 24
+      - run: python scripts/summary_parts.py wide 0
+      - run: python scripts/summary_parts.py wide 8
+      - run: python scripts/summary_parts.py wide 16
+      - run: python scripts/summary_parts.py wide 24

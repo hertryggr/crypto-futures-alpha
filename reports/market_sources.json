@@ -1,0 +1,201 @@
+{
+  "quotes": {
+    "BTCUSDT": {
+      "rows": 18518655,
+      "sha256": "a90b5a86f55456db60171b51dba1585dd107c6b7030bef6f9bfe0f85e79f2f8b",
+      "half": [
+        0.01107,
+        0.01106,
+        0.01091,
+        0.01102,
+        0.01101,
+        0.01115
+      ]
+    },
+    "ETHUSDT": {
+      "rows": 11352152,
+      "sha256": "e59a677116f53b1a8464130aec4c5b39ac213d3323b0f6ebe20d2384725a3c73",
+      "half": [
+        0.0209,
+        0.02092,
+        0.02058,
+        0.02092,
+        0.0211,
+        0.02117
+      ]
+    },
+    "BNBUSDT": {
+      "rows": 2586452,
+      "sha256": "ee5f63dc724ae1cd5a8024acf4d471f0fb5783ff00402dd19f30609f69d45a33",
+      "half": [
+        0.15735,
+        0.15692,
+        0.15652,
+        0.15734,
+        0.16109,
+        0.16146
+      ]
+    },
+    "XRPUSDT": {
+      "rows": 2711699,
+      "sha256": "ea765a341c4a9bc00fba6ca6c6bf5dec8d95ba52913e75e0b577b1c243246352",
+      "half": [
+        0.79008,
+        0.78858,
+        0.78871,
+        0.79321,
+        0.79662,
+        0.79815
+      ]
+    },
+    "ADAUSDT": {
+      "rows": 2963524,
+      "sha256": "e38cf762275f43ab79929bdfd210c0bec0b52bb910234a199223ac015f0947b1",
+      "half": [
+        0.78796,
+        0.79573,
+        0.7897,
+        0.80263,
+        0.8086,
+        0.82325
+      ]
+    },
+    "SOLUSDT": {
+      "rows": 12566894,
+      "sha256": "36cc49834a121a2a67c5249ad49f2dfcd0013afe3a6e7cf02f735d91ce5fca17",
+      "half": [
+        0.04516,
+        0.04442,
+        0.04363,
+        0.04417,
+        0.04536,
+        0.04667
+      ]
+    },
+    "DOGEUSDT": {
+      "rows": 2505696,
+      "sha256": "f45969b3722efa51a3199d757dc15f9d8afacae68a40ae5a26c77f911c56bf9c",
+      "half": [
+        0.5353,
+        0.53651,
+        0.52997,
+        0.54121,
+        0.54345,
+        0.55081
+      ]
+    },
+    "LINKUSDT": {
+      "rows": 2602330,
+      "sha256": "c9ddab01e2fd694214d704af321f7c6059702112681c67a9e0556c5af0fdf558",
+      "half": [
+        0.31689,
+        0.31513,
+        0.31212,
+        0.31657,
+        0.32418,
+        0.33052
+      ]
+    },
+    "LTCUSDT": {
+      "rows": 1685863,
+      "sha256": "edcb60da264051ec67252beb4c2108f3032048c242984017a7dc29b8f7159c56",
+      "half": [
+        0.66221,
+        0.66556,
+        0.66238,
+        0.67128,
+        0.6805,
+        0.68479
+      ]
+    },
+    "AVAXUSDT": {
+      "rows": 3542607,
+      "sha256": "f662a102fc8020ce68b48bffbeff110487628b62d40e857505ed5a45cf44e8c5",
+      "half": [
+        0.1175,
+        0.11784,
+        0.11584,
+        0.11952,
+        0.24152,
+        0.12348
+      ]
+    }
+  },
+  "supplement": {
+    "index": {
+      "expected": 120,
+      "observed": 120,
+      "errors": [],
+      "digest": "555ca6d6e2d8848c9b00da4a34fa817b6c8307176536d2aa2385f4404d0a7eef",
+      "premium": [
+        21940,
+        2194,
+        -0.005486036297339852
+      ]
+    },
+    "oi": {
+      "expected": 140,
+      "observed": 140,
+      "errors": [],
+      "digest": "29ee315014832cd7a52f63eb24bd3e1d346e3658216e2832fa8018f775874207",
+      "contracts": [
+        780,
+        78,
+        -0.00808080808080808
+      ],
+      "interaction": [
+        780,
+        78,
+        0.09013209013209014
+      ]
+    }
+  },
+  "sources": {
+    "catalog": [
+      200,
+      1366,
+      "application/xml"
+    ],
+    "listing": [
+      202,
+      0,
+      "text/html"
+    ],
+    "delisting": [
+      202,
+      0,
+      "text/html"
+    ],
+    "rules": [
+      202,
+      0,
+      "text/html"
+    ],
+    "fees": [
+      202,
+      0,
+      "text/html"
+    ],
+    "rates": 451,
+    "metrics": [
+      200,
+      97,
+      "binary/octet-stream"
+    ],
+    "bookTicker": [
+      200,
+      100,
+      "binary/octet-stream"
+    ],
+    "indexPriceKlines": [
+      200,
+      89,
+      "binary/octet-stream"
+    ],
+    "premiumIndexKlines": [
+      200,
+      89,
+      "binary/octet-stream"
+    ]
+  }
+}

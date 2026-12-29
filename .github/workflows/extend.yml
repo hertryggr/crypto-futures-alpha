@@ -1,0 +1,22 @@
+name: Проверка архивов дополнительных контрактов
+'on': workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  archives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e .
+      - run: python scripts/probe.py
+      - uses: actions/cache@v4
+        with:
+          path: data/extended
+          key: extended-26-v1
+      - run: python scripts/extend.py

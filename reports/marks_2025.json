@@ -1,0 +1,68 @@
+{
+  "zip": "c2e537f08f4c766c1fd04056a2bf6e545bde688f6aa71c9bf231799870c9d2d8",
+  "rates": "097739c56cc5f8ea4d79de2073e4448462b02358ce70d452b39bf6db698d6dbd",
+  "marks": "0dd05db403f8f53b62cea241a47ad69a1440965622aeb2b33b3dc6e58d7e6ad7",
+  "n": 37739,
+  "groups": [
+    {
+      "names": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "BNBUSDT",
+        "XRPUSDT",
+        "ADAUSDT",
+        "SOLUSDT",
+        "DOGEUSDT",
+        "LINKUSDT",
+        "LTCUSDT"
+      ],
+      "n": 9855,
+      "prices": "4be58b5c540ea6e5ff5816b76ce0b8d4226f28d252b9319f58c2568f4154d3f9"
+    },
+    {
+      "names": [
+        "AVAXUSDT",
+        "AAVEUSDT",
+        "ALGOUSDT",
+        "ATOMUSDT",
+        "BCHUSDT",
+        "DOTUSDT",
+        "ETCUSDT",
+        "FILUSDT",
+        "NEARUSDT"
+      ],
+      "n": 9855,
+      "prices": "ff0967ad178a196e696f516ac84a8eb5102141fc36c9f53fd9973c1b27656e73"
+    },
+    {
+      "names": [
+        "SANDUSDT",
+        "MANAUSDT",
+        "TRXUSDT",
+        "UNIUSDT",
+        "XLMUSDT",
+        "XMRUSDT",
+        "EOSUSDT",
+        "FTTUSDT",
+        "LUNAUSDT"
+      ],
+      "n": 8174,
+      "prices": "208157e19961d868c4d4c99345e6d36281e36593d025ae069fc166d5cfd56c27"
+    },
+    {
+      "names": [
+        "MATICUSDT",
+        "AXSUSDT",
+        "APTUSDT",
+        "ARBUSDT",
+        "OPUSDT",
+        "SUIUSDT",
+        "INJUSDT",
+        "RUNEUSDT",
+        "1000PEPEUSDT"
+      ],
+      "n": 9855,
+      "prices": "8fbe6aee5c368a3d5afc63e0b11462a1cb387fb9d34c5d0093840ace42d4f0aa"
+    }
+  ]
+}

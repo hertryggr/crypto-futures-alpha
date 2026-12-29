@@ -1,0 +1,41 @@
+name: Проверка январских архивов
+'on': workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test,ml]'
+      - run: python -m pytest -q
+      - run: python -m crypto_alpha configs/pilot.toml
+      - name: Повторный расчёт из кэша
+        run: |
+          sha256sum data/pilot/{bars.parquet,manifest.json,diagnostics.csv} > /tmp/expected
+          python -m crypto_alpha configs/pilot.toml
+          sha256sum -c /tmp/expected
+      - run: python -m crypto_alpha.study data/pilot
+      - run: python scripts/check_pilot.py data/pilot/summary.json
+      - name: Проверка января 2022
+        run: |
+          sed "s/2024-/2022-/g" configs/pilot.toml > /tmp/2022.toml
+          python -m crypto_alpha /tmp/2022.toml --out data/2022
+          python -m crypto_alpha.study data/2022
+      - name: Проверка января 2023
+        run: |
+          sed "s/2024-/2023-/g" configs/pilot.toml > /tmp/2023.toml
+          python -m crypto_alpha /tmp/2023.toml --out data/2023
+          python -m crypto_alpha.study data/2023
+      - uses: actions/upload-artifact@v4
+        with:
+          name: january-pilot
+          path: data/
+          retention-days: 1
+          if-no-files-found: error

@@ -1,0 +1,9 @@
+symbols = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "XRPUSDT", "ADAUSDT", "SOLUSDT", "DOGEUSDT", "LINKUSDT", "LTCUSDT", "AVAXUSDT"]
+start = "2022-01-01T00:00:00Z"
+end = "2025-01-01T00:00:00Z"
+min_quote_24h = 10000000
+seed = 42
+replications = 2000
+
+[quarantine]
+"XRPUSDT-1h-2023-11.csv" = [1699959600000]

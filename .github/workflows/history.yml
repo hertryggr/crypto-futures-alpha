@@ -1,0 +1,46 @@
+name: Непрерывный ряд фьючерсов
+'on': workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test,ml]'
+      - uses: actions/cache/restore@v4
+        id: restore
+        with:
+          path: data/history/raw
+          key: um-hourly-2022-2024-v1
+      - run: python scripts/acquire.py
+      - uses: actions/cache@v4
+        with:
+          path: data/history/daily
+          key: um-daily-reconciliation-v1
+      - run: python scripts/reconcile.py
+      - uses: actions/cache/save@v4
+        if: always() && steps.restore.outputs.cache-hit != 'true'
+        with:
+          path: data/history/raw
+          key: um-hourly-2022-2024-v1
+      - run: python -m pytest -q
+      - run: python -m crypto_alpha.continuous
+      - run: python scripts/results.py results 0
+      - run: python scripts/results.py results 9
+      - run: python scripts/results.py results 18
+      - run: python scripts/results.py sources 0
+      - run: python scripts/results.py sources 270
+      - uses: actions/upload-artifact@v4
+        with:
+          name: development
+          path: |
+            data/history/*.json
+            data/history/predictions.parquet
+          retention-days: 2
